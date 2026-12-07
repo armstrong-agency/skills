@@ -85,3 +85,22 @@ Done when every non-empty block has a file with a header, and you have told the 
 Run `git init` and make the first commit. Offer a private remote, and create it only on a yes, on the host and under the owner the user names.
 
 Close with a summary: the files written, the two publishing levels, the sections skipped, and every fact you could not verify against Webflow.
+
+## Autonomous Go Mode
+
+This mode is opt-in. The interactive flow above is the default and applies unchanged unless the caller gives an explicit go. That caller might be a person, or an orchestrating agent or pipeline. The go must be stated for this job and must name the site, the relationship and the folder path. A go that is vague or only implied does not count, so run the default flow.
+
+Under a go, skip these pauses:
+
+- **Stage questions:** take answers from the go and from Webflow. Each publishing level uses the level the go sets, or 2 when the go sets none; never choose a level above 2 yourself. Leave out any optional section the go does not fill.
+- **Confirmations:** in stage 2, proceed when the site ID and name you read back match the site the go names, and stop if they differ. Write the stage 4 files and run the backup without waiting for a yes. In an audit, apply the items that only add.
+
+Every other pause stands. Whether or not there is a go, these are never skipped:
+
+- creating a remote or pushing anywhere, unless the go explicitly authorizes that creation or push and names the host, owner, repository and branch. Naming a host and owner alone authorizes neither;
+- deleting, moving, merging or overwriting existing files;
+- any write to Webflow, and anything else the go does not cover.
+
+When the work reaches one of these, stop and ask, and finish the parts the go does cover.
+
+Close with the stage 5 summary, adding the answers you took from the go, the pauses you skipped, each assumption made in place of an answer, and anything you stopped for.
