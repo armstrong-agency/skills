@@ -72,3 +72,23 @@ Report the result first, then what was created, changed and reused, anything unv
 - Keep component instances linked, and fix the definition.
 - Use Webflow Label elements only for form controls.
 - Fix one element's stacking locally, leaving global utilities unchanged.
+
+## Autonomous Go Mode
+
+This mode is opt-in. The interactive flow above is the default and applies unchanged unless the caller gives an explicit go. That caller might be a person, or an orchestrating agent or pipeline. The go must be stated for this job and must name the site, the destination page and the scope of the change. A go that is vague or only implied does not count, so run the default flow.
+
+Under a go, skip these pauses:
+
+- **Brief:** write the brief per stage 3 and build it without waiting for approval. Anything outside its invent list still counts as out of scope.
+- **Section by section:** in stage 5, run the agent review on every section as usual and log any gap that cannot close, then go on without presenting each section.
+- **Sandbox:** build and iterate on the sandbox page, or on the destination the go names, without asking first.
+
+Every other pause stands. Whether or not there is a go, these are never skipped:
+
+- publishing, or anything that reaches production, unless the go names that publish and its target;
+- deleting or overwriting existing content, pages, components, classes or variables, changing shared definitions, or moving work onto a page the go does not name;
+- anything else the go does not cover.
+
+When the work reaches one of these, stop and ask, and finish the parts the go does cover.
+
+Close with the stage 6 report, adding the brief you built from, the pauses you skipped, each assumption made in place of an answer, and anything you stopped for.
