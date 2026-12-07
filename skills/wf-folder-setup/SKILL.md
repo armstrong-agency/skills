@@ -97,7 +97,7 @@ Under a go, skip these pauses:
 
 Every other pause stands. Whether or not there is a go, these are never skipped:
 
-- creating a remote or pushing anywhere, unless the go names the host and owner;
+- creating a remote or pushing anywhere, unless the go explicitly authorizes that creation or push and names the host, owner, repository and branch. Naming a host and owner alone authorizes neither;
 - deleting, moving, merging or overwriting existing files;
 - any write to Webflow, and anything else the go does not cover.
 
