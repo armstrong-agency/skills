@@ -2,7 +2,9 @@
 
 Webflow stores agent instructions on the site, where Webflow's AI Assistant and every MCP-connected agent read them. A **rule** is read before every action. A **skill** is read when the task matches its description or the user names it. Use the pair to make agents build from the component library: the rule carries the reflex, and the skill carries the map.
 
-Two things must hold when you finish:
+Use the site's authorized editing path. If you cannot write, provide the exact draft and stop. If activation is pending, say so. Keep unrelated project history and private feedback out of the library.
+
+For an existing library, start with [Keep current](#keep-current). For first setup, two things must hold when you finish:
 
 - **Component-forward:** the instructions tell every agent to search the components before it builds, and to use the one whose job matches. The agent judges the fit. A component that is close but wrong for the job stays unused, and a component or atom that does the job always wins over a new class.
 - **Every component documented:** each component says where to use it, in its own description and in a row of the skill's index.
@@ -23,7 +25,7 @@ Done when every component has a description that says where to use it.
 
 ## 3. Write one rule
 
-A rule spends context on every action, so it holds the reflex and nothing else. Store it at `rules/component-forward.md`, naming the site's own atoms:
+A rule spends context on every action, so it holds the reflex and nothing else. Store it at `rules/component-forward.md`, naming only components the site actually has. Adapt this example for a site with an atom library:
 
 ```md
 Work component-forward. Before building an element, search the site's components and read the description of each match. Use the component whose job matches, and set its props and variants. Headings, buttons, links, icons and spacers each have an atom. When a component is close but wrong for the job, leave it as it is, build from existing classes, and name the gap in your report. Create a new class only for a job that no component or atom does.
@@ -50,10 +52,12 @@ Webflow can generate a Design System skill from the site. Generation spends the 
 
 Create both as drafts and show them to the user. New instructions start off, and the user turns each on in the Instructions panel.
 
-Then run the **cold test**: a fresh agent with no brief, on the sandbox page, asked to add a section with a heading, a paragraph and a button. It passes when readback shows a component instance for each atom and no new classes. When it fails, sharpen the missed component's description first, then the skill's index, then the rule.
+Then run the **cold test**: a fresh agent with no brief, on the sandbox page, asked to add a section with a heading, a paragraph and a button. It passes when the agent reuses the matching section or parts, fills gaps with the site's existing classes, and preserves the intended editing controls. Check the saved instances and classes. When it fails, sharpen the missed component's description first, then the skill's index, then the rule.
 
 Done when both are on, every component has a description and an index row, and the cold test passes.
 
 ## Keep current
 
-When a component is added, renamed or removed, write or update its description and its index row in the same job.
+Read the existing rules and skills first. If the guidance still covers the delivered work, leave it alone. For changed patterns, update the affected skill and component descriptions in the same job. Keep the index aligned with additions, renames and removals. Include one working example, editable props or slots, shared behavior and any interaction or binding that must survive duplication.
+
+Read the update back. Check that the instructions point to the right components and describe the next likely edit. Reuse the cold test above on an authorized sandbox when the guidance changes how agents build. Mark any untested step explicitly.

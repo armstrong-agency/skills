@@ -18,7 +18,7 @@ Known Webflow MCP and Designer behavior that costs time if you don't expect it.
 
 ## Attributes and props
 
-- Binding custom attributes (`data-*`, etc.) to component string/id props via MCP often fails or is rejected. Prefer runtime JS to stamp attrs, or bind in the Designer UI when the API won't.
+- Binding custom attributes (`data-*`, etc.) to component string/id props via MCP often fails or is rejected. Check current binding support, then try the native binding in an authorized Designer session when the connector cannot save it. Verify the saved binding on an instance.
 - Page links set at create time can save as `#` or with no link at all. Set the link, then read it back.
 - `set_text` rejects a Div that wraps a text node, and the builder can ignore it on a Text Block, leaving Webflow's default text. Target the child String node's ID, and read it back.
 - The API can't read or set date formats or option-based conditional visibility. Replacing a bound element loses both, so warn the user before rebuilding it.
@@ -36,10 +36,12 @@ Known Webflow MCP and Designer behavior that costs time if you don't expect it.
 - When editing a **component definition**, the canvas may report a different `pageId` than the host page you opened from. Use the `pageId` returned by select/get-current for writes inside that component view; pass `scope_component_id` when tools require it.
 - Large nested creates get truncated. Several medium writes beat one giant one.
 - `column-gap` / `row-gap` don't display in Designer's Gap field; write `grid-column-gap` / `grid-row-gap`. If a written property doesn't appear in the Style panel, switch to the name Designer expects.
+- After a timeout during an edit, read back the saved state before retrying. A change can persist even when its confirmation never arrives.
 
 ## Breakpoints and state
 
 - Style changes on `main` cascade; overrides on `medium` / `small` / `tiny` only where needed. Confirm the breakpoint you intended after an update.
+- After duplicating a page, check the native interaction target and scope against the new page. Replay the trigger and check the actual state change. A saved timeline alone cannot prove playback.
 - Open/active UI state that JS toggles must match the class the script actually sets. If the script targets a child and the markup puts the icon as a sibling (or the reverse), rotate/open styles won't fire, so align markup and script, or use a selector that matches the real DOM.
 
 ## Publishing

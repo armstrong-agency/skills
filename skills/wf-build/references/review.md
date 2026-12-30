@@ -12,6 +12,7 @@ A section passes when:
 - **Faithful:** Canvas and Preview match the acceptance checks at the four breakpoints, from Figma node data where it exists.
 - **Working:** states, interactions and keyboard order behave where they exist.
 - **Persisted:** readback matches the intended structure.
+- **Editable:** identify the next likely client edit and verify its control. For changed grids check editable tracks and gaps, including whether an editor can add another item. For styles verify the expanded selector and variable binding after reload. For motion check the trigger, target and timing. Play it in Preview or on authorized staging, twice if it should repeat. Separate missing access to a control from evidence that the control is broken.
 
 Done when every section passes, or each remaining gap is logged with the reason it cannot close.
 
@@ -21,7 +22,7 @@ Present each section in order at desktop and mobile, with its agent-review resul
 
 After approval:
 
-- Suggest converting the section to a component if it is not one, named and described per [components.md](components.md).
+- For a new reusable pattern, explain which edits should propagate and which belong on each instance. Follow [components.md](components.md) for naming and descriptions.
 - When the section introduced a reusable piece, such as a variable, utility or base class meant for other sections, propose adding it to the Style Guide. Classes that belong to one section stay on that section.
 
 Approval covers the sandbox page only. Overwriting page content and moving work onto a real page each need their own explicit yes. Publishing follows the publishing levels in the project's `AGENTS.md`, and where it has none, each publish needs its own explicit yes.

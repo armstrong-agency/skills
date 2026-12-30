@@ -43,7 +43,7 @@ Build each section in brief order on the brief's destination, the sandbox page b
 4. New class from the invent list
 5. Custom code, for what Webflow cannot express
 
-Work component-forward. Before placing a heading, button, link, icon or spacer, search the site's components and use the one whose job matches, so an `Atom / Heading` component wins over a new heading class. Judge the fit: a component that is close but wrong for the job stays unused, and the gap goes in the report.
+Search for a section that fits the brief, then for reusable parts. Reuse the matching component and set its props or slots. Prefer a variant when only presentation differs. Create a component when editors will reuse the pattern or need updates to propagate together. Keep one-off composition in native elements and existing classes. Preserve the site's established component boundaries.
 
 For a prototype, stop at rung 3 and note what the system could not do. Read [finsweet-attributes.md](references/finsweet-attributes.md) for a section with `fs-*` attributes, [swiper.md](references/swiper.md) for a Swiper slider, and [shared-components.md](references/shared-components.md) before changing a shared component. Create and adjust interactions and settings freely on the sandbox page, checking them in Preview.
 
@@ -61,14 +61,16 @@ Done when every section is approved and these hold, naming any surface you could
 
 - Shared definitions and unrelated instances are intact.
 - No legacy implementation runs beside its replacement.
+- Check the Webflow Agent Library against the finished build. When another agent needs new guidance, follow [site-instructions.md](references/site-instructions.md) for the handoff. Identify any draft awaiting installation or activation.
 
 Report the result first, then what was created, changed and reused, anything unverified, and whether the work is staged or published.
 
 ## Build rules
 
-- Style through Designer's Style panel fields or the MCP properties that map to them.
+- Style through Designer's Style panel fields or the MCP properties that map to them. Bind the site's existing semantic variables and preserve their responsive modes.
+- For motion, inspect the current native interaction tools and site triggers. If a native step is missing from the connector, try the control in an authorized Designer session within the same scope. If unavailable, hand off the exact element, control and value. A missing connector control never justifies custom code. Respect any access or publishing refusal across both paths.
 - Keep custom code to a minimum: behavior Webflow cannot express, and CSS only for a value Designer cannot set. Put custom CSS where the grammar file says, and with no rule there, ask the user where it goes.
 - Text goes on a Text Block, Heading, Paragraph or Text Link, never a Div Block, even when it's bound to the CMS. When copying an existing row, check its element types first, and fix any Divs holding text.
-- Keep component instances linked, and fix the definition.
+- Keep component instances linked. Use instance settings for local changes. Edit the definition only for a change intended across its consumers.
 - Use Webflow Label elements only for form controls.
 - Fix one element's stacking locally, leaving global utilities unchanged.
