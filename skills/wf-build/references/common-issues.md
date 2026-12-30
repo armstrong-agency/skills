@@ -35,6 +35,7 @@ Known Webflow MCP and Designer behavior that costs time if you don't expect it.
 - Designer MCP needs an active Designer tab with the MCP app running. If tools time out or say they can't connect, stop and wait for the user to reopen Designer. The published site is a different surface from the canvas.
 - When editing a **component definition**, the canvas may report a different `pageId` than the host page you opened from. Use the `pageId` returned by select/get-current for writes inside that component view; pass `scope_component_id` when tools require it.
 - Large nested creates get truncated. Several medium writes beat one giant one.
+- A grid can wrap items while Designer shows zero rows. When editors need a row control, set an explicit track such as `grid-template-rows: auto` and verify the row count in Designer. Keep intentional auto-generated rows for additional items.
 - `column-gap` / `row-gap` don't display in Designer's Gap field; write `grid-column-gap` / `grid-row-gap`. If a written property doesn't appear in the Style panel, switch to the name Designer expects.
 - After a timeout during an edit, read back the saved state before retrying. A change can persist even when its confirmation never arrives.
 
