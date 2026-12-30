@@ -4,7 +4,7 @@ Use this when the site has no Style Guide. The Style Guide comes before the firs
 
 ## 1. Start from the grammar
 
-Open the style guide linked in the grammar file's Docs section and use its structure and page layout. On a site cloned from that starter, extend what is already there. With no grammar, ask the user which one to use.
+Open the style guide linked in the grammar file's Docs section and use its structure and page layout. On a site cloned from that starter, extend what is already there. With no grammar, follow [grammars.md](grammars.md) to propose a convention and confirm it with the user.
 
 ## 2. Collect foundations
 

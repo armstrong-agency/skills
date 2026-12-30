@@ -14,7 +14,7 @@ Identify the site's naming convention from its Style Guide, existing classes and
 | Small Medium Large | `page-wrapper`, `component-wrapper`, `row` / `col` / `col-slot`, `flex-target`, `spacer`, `text-xs`…`text-m`, `sml__*`; layout set through component props, not stacked classes | None: see Starter sites below |
 | Other | An in-house system | None: follow the Style Guide and existing class names |
 
-Read the matching file before naming or choosing any class. If the signals are mixed or unclear, present the candidates and wait for the user.
+Read the matching file before naming or choosing any class. For a new site with no established system or user preference, propose [Client-First](client-first.md) as the default. If an existing site's signals are mixed or unclear, present the candidates and wait for the user.
 
 The Style Guide wins over the framework on class names. When they disagree, follow it and tell the user.
 
